@@ -26,11 +26,11 @@ li { margin: 6px 0; }
 <ul>
 <li>회원가입이 없고, 개발자는 이용자의 정보를 모으는 서버를 운영하지 않습니다.</li>
 <li>주행 기록, 차계부, 차량 정보는 이용자의 폰에 저장됩니다.</li>
-<li>날씨, 광고, 구글 시트 기록, 단속카메라 데이터 업데이트에는 외부 서비스를 이용하며, 이때 일부 정보가 전송됩니다.</li>
+<li>날씨 정보, 광고, 구글 시트 기록, 단속카메라 데이터 업데이트에는 외부 서비스를 이용하며, 이때 일부 정보가 전송됩니다.</li>
 </ul>
 
 <h2>2. 폰에 저장하거나 폰에서 사용하는 정보</h2>
-<div class="item"><b>정확한 위치, 속도</b>단속카메라 안내와 주행 거리·속도 계산에 사용합니다. 이동 경로와 좌표는 저장하지 않습니다.</div>
+<div class="item"><b>정확한 위치, 속도</b>단속카메라 안내, 주행 거리·속도 계산, 날씨 안내에 사용합니다. 이동 경로와 좌표는 저장하지 않습니다.</div>
 <div class="item"><b>주행 기록(시각, 거리, 속도, 배터리 변화)</b>주행 기록과 전비를 보여 주는 데 사용합니다.</div>
 <div class="item"><b>차계부(날짜, 분류, 금액, 충전량, 메모)</b>지출 관리에 사용합니다.</div>
 <div class="item"><b>차량 블루투스 이름과 주소</b>탑승 시 자동 시작에 사용합니다.</div>
@@ -41,16 +41,15 @@ li { margin: 6px 0; }
 
 <h2>3. 외부로 전송되는 정보</h2>
 <div class="item"><b>Google AdMob</b>앱을 사용하는 동안 IP 주소(대략적인 위치를 추정하는 데 쓰일 수 있음), 광고 ID 등 기기 식별자, 앱 실행과 터치 등 사용 정보, 오류와 성능 정보가 전송됩니다. 광고 제공, 분석, 부정 이용 방지에 쓰입니다.</div>
-<div class="item"><b>Open-Meteo</b>탑승·출발 안내를 할 때 소수점 둘째 자리(약 1km 단위)로 줄인 현재 위치 또는 목적지와 IP 주소가 전송됩니다. 날씨 안내에 쓰입니다.</div>
 <div class="item"><b>이용자의 Google Drive·Sheets</b>구글 계정을 연결한 경우 일주일마다, 또는 '지금 기록'을 누를 때 차계부 내용이 이용자의 시트에 기록됩니다.</div>
-<div class="item"><b>GitHub</b>앱을 켤 때 하루 한 번, 또는 일주일마다 새 단속카메라 데이터가 있는지 확인하고 받습니다. 이때 IP 주소 등 접속 정보가 전송됩니다. 위치는 보내지 않습니다.</div>
+<div class="item"><b>GitHub</b>앱을 켤 때 하루 한 번, 또는 일주일마다 새 단속카메라 데이터가 있는지 확인하고 받습니다. 탑승·출발 안내를 할 때는 전국 날씨 파일을 받아 폰 안에서 가까운 지역을 찾습니다. 이때 IP 주소 등 접속 정보가 전송됩니다. 위치는 보내지 않습니다.</div>
 <ul>
 <li>광고 SDK가 폰의 위치 권한으로 위치를 수집하는 기능은 꺼 두었습니다.</li>
 <li>위 서비스는 해외 서버에서 정보를 처리할 수 있습니다.</li>
 <li>이용자가 고른 음성 엔진이 온라인 목소리를 쓰는 경우, 안내 문장이 해당 음성 엔진 제공사로 전송될 수 있습니다.</li>
 <li>개발자는 이용자의 개인정보를 판매하지 않습니다.</li>
 </ul>
-<p>자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites">Google의 파트너 사이트 정보 이용 안내</a>, <a href="https://open-meteo.com/en/terms">Open-Meteo 약관</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보 보호정책</a>에서 볼 수 있습니다.</p>
+<p>자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites">Google의 파트너 사이트 정보 이용 안내</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보 보호정책</a>에서 볼 수 있습니다.</p>
 
 <h2>4. 구글 계정 연결</h2>
 <ul>
@@ -65,7 +64,7 @@ li { margin: 6px 0; }
 <li>주행 기록과 차계부는 앱에서 하나씩 지울 수 있습니다. 전체를 지우려면 폰 설정에서 앱 데이터를 삭제하세요.</li>
 <li>앱을 삭제해도 차량에 등록된 키는 남으므로, 차량 화면의 잠금 메뉴에서 직접 삭제해 주세요.</li>
 <li>이용자의 드라이브에 만든 시트는 드라이브에서 직접 삭제할 수 있습니다.</li>
-<li>Open-Meteo는 좌표가 포함될 수 있는 접속 기록을 90일 뒤 삭제한다고 밝히고 있습니다. Google이 받은 정보는 Google의 정책에 따라 보관됩니다.</li>
+<li>Google이 받은 정보는 Google의 정책에 따라 보관됩니다.</li>
 </ul>
 
 <h2>6. 이용자의 선택과 권리</h2>
@@ -90,5 +89,11 @@ li { margin: 6px 0; }
 
 <h2>10. 변경</h2>
 <p>내용이 바뀌면 시행 전에 이 페이지에 알립니다.</p>
+
+<h2>데이터 출처</h2>
+<ul>
+<li>날씨: 기상청 <a href="https://www.data.go.kr/data/15084084/openapi.do">단기예보 조회서비스</a>(공공데이터포털). <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY</a>, <a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형(출처표시)</a>. 전국 약 300곳으로 정리하고 체감온도를 계산했습니다.</li>
+<li>단속카메라: 전국무인교통단속카메라표준데이터(경찰청, 지방자치단체, 공공데이터포털)</li>
+</ul>
 </body>
 </html>

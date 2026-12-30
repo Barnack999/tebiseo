@@ -1,0 +1,39 @@
+# 기상청 단기예보를 3시간마다 받아 weather.txt로 올린다. 인증키는 저장소 비밀값 KMA_KEY에만 있다.
+name: weather
+on:
+  schedule:
+    # 발표(한국 02시부터 3시간마다) 25분 뒤와, 실패하거나 늦었을 때를 위한 1시간 뒤
+    - cron: '25 2,5,8,11,14,17,20,23 * * *'
+    - cron: '25 0,3,6,9,12,15,18,21 * * *'
+  push:
+    branches: [main]
+    paths: ['weather/**', '.github/workflows/weather.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: weather
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch forecast
+        env:
+          KMA_KEY: ${{ secrets.KMA_KEY }}
+          FORCE: ${{ github.event_name != 'schedule' && '1' || '' }}
+        run: perl weather/update.pl weather.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add weather.txt
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "날씨 예보 갱신"
+          git pull -q --rebase
+          git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
