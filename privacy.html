@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테비서 개인정보처리방침</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0 auto; max-width: 720px; padding: 20px; background: #0b0d11; color: #dfe2e8; font: 16px/1.7 system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+h1 { font-size: 24px; line-height: 1.35; color: #f3f4f8; }
+h2 { font-size: 18px; margin: 36px 0 8px; color: #f3f4f8; }
+a { color: #a9bbff; }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+.item { background: #15181d; border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
+.item b { display: block; color: #f3f4f8; }
+.meta { color: #9aa1ad; }
+</style>
+</head>
+<body>
+<h1>테비서 개인정보처리방침</h1>
+<p class="meta">시행일: 출시 전 초안</p>
+<p>박훈영(이하 '개발자')은 안드로이드 앱 '테비서'(com.tebiseo.app)를 운영하며, 이용자의 개인정보를 아래와 같이 처리합니다. 테비서는 Tesla와 제휴하지 않은 비공식 앱입니다.</p>
+
+<h2>1. 요약</h2>
+<ul>
+<li>회원가입이 없고, 개발자는 이용자의 정보를 모으는 서버를 운영하지 않습니다.</li>
+<li>주행 기록, 차계부, 차량 정보는 이용자의 폰에 저장됩니다.</li>
+<li>날씨, 광고, 구글 시트 기록에는 외부 서비스를 이용하며, 이때 일부 정보가 전송됩니다.</li>
+</ul>
+
+<h2>2. 폰에 저장하거나 폰에서 사용하는 정보</h2>
+<div class="item"><b>정확한 위치, 속도</b>단속카메라 안내와 주행 거리·속도 계산에 사용합니다. 이동 경로와 좌표는 저장하지 않습니다.</div>
+<div class="item"><b>주행 기록(시각, 거리, 속도, 배터리 변화)</b>주행 기록과 전비를 보여 주는 데 사용합니다.</div>
+<div class="item"><b>차계부(날짜, 분류, 금액, 충전량, 메모)</b>지출 관리에 사용합니다.</div>
+<div class="item"><b>차량 블루투스 이름과 주소</b>탑승 시 자동 시작에 사용합니다.</div>
+<div class="item"><b>차대번호(VIN), 차량 키</b>차량 연결에 사용합니다. 차량 키는 폰의 보안 저장소에 보관합니다.</div>
+<div class="item"><b>차량 상태(배터리, 누적 주행거리, 문 상태, 목적지 등)</b>상태 표시와 음성 안내에 사용합니다. 배터리와 누적 주행거리는 전비 분석을 위해 저장하고, 목적지는 저장하지 않습니다.</div>
+<div class="item"><b>연결한 구글 계정의 이메일 주소</b>연결된 계정 표시와 시트 기록에 사용합니다.</div>
+<p><b>백그라운드 위치:</b> 자동 시작을 설정하고 위치를 '항상 허용'하면, 앱을 열지 않아도 차량 블루투스가 연결될 때부터 주행이 끝날 때까지 위치를 사용합니다. 주행 중에는 알림이 표시됩니다.</p>
+
+<h2>3. 외부로 전송되는 정보</h2>
+<div class="item"><b>Google AdMob</b>앱을 사용하는 동안 IP 주소(대략적인 위치를 추정하는 데 쓰일 수 있음), 광고 ID 등 기기 식별자, 앱 실행과 터치 등 사용 정보, 오류와 성능 정보가 전송됩니다. 광고 제공, 분석, 부정 이용 방지에 쓰입니다.</div>
+<div class="item"><b>Open-Meteo</b>탑승·출발 안내를 할 때 소수점 둘째 자리(약 1km 단위)로 줄인 현재 위치 또는 목적지와 IP 주소가 전송됩니다. 날씨 안내에 쓰입니다.</div>
+<div class="item"><b>이용자의 Google Drive·Sheets</b>구글 계정을 연결한 경우 일주일마다, 또는 '지금 기록'을 누를 때 차계부 내용이 이용자의 시트에 기록됩니다.</div>
+<ul>
+<li>광고 SDK가 폰의 위치 권한으로 위치를 수집하는 기능은 꺼 두었습니다.</li>
+<li>위 서비스는 해외 서버에서 정보를 처리할 수 있습니다.</li>
+<li>이용자가 고른 음성 엔진이 온라인 목소리를 쓰는 경우, 안내 문장이 해당 음성 엔진 제공사로 전송될 수 있습니다.</li>
+<li>개발자는 이용자의 개인정보를 판매하지 않습니다.</li>
+</ul>
+<p>자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites">Google의 파트너 사이트 정보 이용 안내</a>와 <a href="https://open-meteo.com/en/terms">Open-Meteo 약관</a>에서 볼 수 있습니다.</p>
+
+<h2>4. 구글 계정 연결</h2>
+<ul>
+<li>테비서는 앱이 만든 파일에만 접근하는 권한(drive.file)만 요청합니다. 드라이브의 다른 파일은 볼 수 없습니다.</li>
+<li>구글에서 받은 정보는 차계부를 이용자의 시트에 기록하고 연결된 계정을 표시하는 데만 사용하며, 광고에 쓰거나 개발자에게 전송하지 않습니다.</li>
+<li>앱의 '연결 끊기' 또는 <a href="https://myaccount.google.com/connections">구글 계정의 연결 관리</a>에서 언제든 해제할 수 있습니다. 이미 만든 시트는 이용자의 드라이브에 남습니다.</li>
+</ul>
+
+<h2>5. 보관 기간과 삭제</h2>
+<ul>
+<li>폰에 저장된 정보는 이용자가 지우거나 앱을 삭제할 때까지 보관됩니다. 앱을 삭제하면 함께 지워집니다.</li>
+<li>주행 기록과 차계부는 앱에서 하나씩 지울 수 있습니다. 전체를 지우려면 폰 설정에서 앱 데이터를 삭제하세요.</li>
+<li>앱을 삭제해도 차량에 등록된 키는 남으므로, 차량 화면의 잠금 메뉴에서 직접 삭제해 주세요.</li>
+<li>이용자의 드라이브에 만든 시트는 드라이브에서 직접 삭제할 수 있습니다.</li>
+<li>Open-Meteo는 좌표가 포함될 수 있는 접속 기록을 90일 뒤 삭제한다고 밝히고 있습니다. Google이 받은 정보는 Google의 정책에 따라 보관됩니다.</li>
+</ul>
+
+<h2>6. 이용자의 선택과 권리</h2>
+<ul>
+<li>위치, 블루투스, 알림 권한은 폰 설정에서 언제든 끌 수 있습니다. 끄면 관련 기능을 쓸 수 없습니다.</li>
+<li>날씨 관련 안내는 앱 설정에서 끌 수 있습니다.</li>
+<li>광고 ID는 폰 설정에서 재설정하거나 삭제할 수 있습니다.</li>
+<li>개인정보의 열람, 정정, 삭제, 처리 정지는 아래 연락처로 요청할 수 있습니다. 다만 폰에만 저장된 정보는 개발자가 볼 수 없어 이용자가 직접 처리해야 합니다.</li>
+</ul>
+
+<h2>7. 정보 보호</h2>
+<p>외부 서비스와의 통신은 암호화(HTTPS/TLS)합니다. 앱 데이터는 다른 앱이 접근할 수 없는 저장 공간에 두고, 안드로이드 클라우드 백업에서 제외합니다.</p>
+
+<h2>8. 아동</h2>
+<p>테비서는 운전자를 위한 앱이며, 만 14세 미만 아동을 대상으로 하지 않습니다.</p>
+
+<h2>9. 문의</h2>
+<ul>
+<li>개인정보 보호책임자: 박훈영</li>
+<li>이메일: <a href="mailto:barnack999@gmail.com">barnack999@gmail.com</a></li>
+</ul>
+
+<h2>10. 변경</h2>
+<p>내용이 바뀌면 시행 전에 이 페이지에 알립니다.</p>
+</body>
+</html>
